@@ -3,35 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi primera web estática</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 720px;
-      margin: 4rem auto;
-      padding: 0 1.25rem;
-      line-height: 1.6;
-      color: #1f2937;
-    }
-    h1 {
-      margin-bottom: 0.5rem;
-    }
-    .caja {
-      background: #f3f4f6;
-      padding: 1rem 1.25rem;
-      border-radius: 8px;
-      margin-top: 1.5rem;
-    }
-  </style>
+  <title>Estudio Creativo | Portfolio y Servicios</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main>
-    <h1>Hola, esta es mi página web</h1>
-    <p>Publicada como sitio estático con HTML y CSS.</p>
-
-    <div class="caja">
-      <strong>Próximo paso:</strong> edita este archivo <code>index.html</code> para cambiar los textos, colores o secciones.
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#" class="brand">Estudio<span>Web</span></a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#sobre-mi">Enfoque</a>
+        <a href="#contacto" class="btn btn--sm">Contacto</a>
+      </nav>
     </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <p class="eyebrow">Sitio estático en GitHub Pages</p>
+          <h1>Diseño y desarrollo web rápido, claro y sin dependencias pesadas.</h1>
+          <p class="hero__lead">
+            Estructura modular con HTML5 semántico, CSS moderno con variables y JavaScript ligero para
+            presentar proyectos o servicios con buen rendimiento.
+          </p>
+          <div class="hero__actions">
+            <a href="#proyectos" class="btn">Ver proyectos</a>
+            <button type="button" class="btn btn--ghost" id="copy-email-btn" data-email="hola@ejemplo.es">
+              Copiar correo
+            </button>
+          </div>
+          <p class="status-msg" id="status-msg" role="status" aria-live="polite"></p>
+        </div>
+
+        <aside class="hero__card" aria-label="Resumen rápido">
+          <h2>Arquitectura base</h2>
+          <ul class="specs">
+            <li><strong>HTML</strong> — Secciones semánticas accesibles</li>
+            <li><strong>CSS</strong> — Variables, Flexbox y Grid adaptable</li>
+            <li><strong>JS</strong> — Filtros y acciones sin recargar</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="proyectos" class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Selección</p>
+            <h2>Proyectos y casos</h2>
+          </div>
+
+          <div class="filters" role="group" aria-label="Filtrar proyectos">
+            <button type="button" class="filter-btn is-active" data-filter="todos">Todos</button>
+            <button type="button" class="filter-btn" data-filter="web">Web</button>
+            <button type="button" class="filter-btn" data-filter="producto">Producto</button>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card" data-category="web">
+            <span class="tag">Web</span>
+            <h3>Landing para clínica local</h3>
+            <p>Página informativa de carga inmediata con horarios, mapa y formulario directo.</p>
+          </article>
+
+          <article class="card" data-category="producto">
+            <span class="tag">Producto</span>
+            <h3>Documentación de API</h3>
+            <p>Guía técnica estructurada con navegación clara y ejemplos listos para copiar.</p>
+          </article>
+
+          <article class="card" data-category="web">
+            <span class="tag">Web</span>
+            <h3>Portfolio de fotografía</h3>
+            <p>Galería visual centrada en la tipografía, el espacio en blanco y la fluidez en móvil.</p>
+          </article>
+
+          <article class="card" data-category="producto">
+            <span class="tag">Producto</span>
+            <h3>Calculadora de tarifas</h3>
+            <p>Herramienta ligera en el navegador para estimar presupuestos al instante.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre-mi" class="section section--alt">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow">Enfoque</p>
+          <h2>¿Por qué separar archivos desde el inicio?</h2>
+        </div>
+        <div>
+          <p>
+            Mantener el diseño en <code>styles.css</code> y la lógica en <code>app.js</code> evita que
+            <code>index.html</code> se vuelva difícil de leer cuando añadas nuevas secciones, páginas
+            secundarias (como <code>proyectos.html</code> o <code>contacto.html</code>) o componentes.
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer id="contacto" class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> EstudioWeb. Publicado con GitHub Pages.</p>
+      <a href="#top" class="footer__link">Volver arriba</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
